@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { FaPaperPlane, FaRobot, FaTimes } from 'react-icons/fa'
 
 const quickPrompts = [
@@ -72,6 +72,8 @@ function buildReply(text, portfolio) {
 export default function ChatbotWidget({ portfolio }) {
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState('')
+  const [isScrollingDown, setIsScrollingDown] = useState(false)
+  const [showBackToTopOffset, setShowBackToTopOffset] = useState(false)
   const [messages, setMessages] = useState([
     {
       role: 'bot',
@@ -80,6 +82,26 @@ export default function ChatbotWidget({ portfolio }) {
   ])
 
   const canSend = input.trim().length > 0
+
+  useEffect(() => {
+    let lastY = window.scrollY
+
+    const onScroll = () => {
+      const currentY = window.scrollY
+      const goingDown = currentY > lastY && currentY - lastY > 5
+      const goingUp = currentY < lastY && lastY - currentY > 5
+
+      if (goingDown) setIsScrollingDown(true)
+      if (goingUp) setIsScrollingDown(false)
+      if (currentY < 60) setIsScrollingDown(false)
+
+      setShowBackToTopOffset(currentY > 600)
+      lastY = currentY
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const panelVariants = useMemo(
     () => ({
@@ -102,10 +124,16 @@ export default function ChatbotWidget({ portfolio }) {
   return (
     <>
       <motion.button
-        whileHover={{ scale: 1.08 }}
+        animate={{
+          y: isScrollingDown && !isOpen ? 80 : 0,
+          opacity: isScrollingDown && !isOpen ? 0.35 : 1,
+          bottom: showBackToTopOffset ? 96 : 32,
+        }}
+        transition={{ type: 'spring', stiffness: 210, damping: 22 }}
+        whileHover={{ scale: 1.08, opacity: 1 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen((value) => !value)}
-        className="fixed bottom-8 left-5 z-40 flex items-center gap-2 rounded-full border border-red-300/30 bg-black/80 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-glow backdrop-blur-xl"
+        className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-red-300/30 bg-black/80 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-glow backdrop-blur-xl sm:left-auto sm:right-5 sm:translate-x-0 md:right-6"
         aria-label="Open chatbot"
       >
         <FaRobot className="text-ember" />
@@ -120,7 +148,8 @@ export default function ChatbotWidget({ portfolio }) {
             animate="visible"
             exit="exit"
             transition={{ duration: 0.25 }}
-            className="fixed bottom-24 left-5 z-50 flex h-[34rem] w-[min(92vw,24rem)] flex-col overflow-hidden rounded-3xl border border-white/15 bg-black/85 shadow-[0_0_40px_rgba(229,9,20,0.22)] backdrop-blur-2xl"
+            style={{ bottom: showBackToTopOffset ? 168 : 96 }}
+            className="fixed left-1/2 z-50 flex h-[34rem] w-[min(92vw,24rem)] -translate-x-1/2 flex-col overflow-hidden rounded-3xl border border-white/15 bg-black/85 shadow-[0_0_40px_rgba(229,9,20,0.22)] backdrop-blur-2xl sm:left-auto sm:right-5 sm:translate-x-0 md:right-6"
           >
             <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div>
