@@ -1,0 +1,8 @@
+Komal Singh Resume Placeholder
+------------------------------
+
+Please replace this file with your final PDF resume:
+
+1) Keep the file name: Komal_Singh_Resume.pdf
+2) Put it in the public folder
+3) Update the Hero button link in src/components/HeroSection.jsx if needed
