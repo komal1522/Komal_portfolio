@@ -17,7 +17,7 @@ export default function Navbar({ name }) {
       className="sticky top-4 z-30 mx-auto mt-4 w-[95%] max-w-6xl rounded-full border border-white/10 bg-black/55 px-4 py-3 backdrop-blur-xl sm:px-6"
     >
       <nav className="flex items-center justify-between gap-4">
-        <a href="#home" className="text-sm font-semibold uppercase tracking-[0.2em] text-white">
+        <a href="#home" className="text-sm font-semibold uppercase tracking-[0.2em] text-mist">
           {name}
         </a>
         <ul className="hidden items-center gap-6 md:flex">
@@ -25,7 +25,7 @@ export default function Navbar({ name }) {
             <li key={item.href}>
               <a
                 href={item.href}
-                className="text-xs uppercase tracking-[0.18em] text-zinc-300 transition hover:text-emberSoft"
+                className="text-xs uppercase tracking-[0.18em] text-slate-400 transition hover:text-glow"
               >
                 {item.label}
               </a>

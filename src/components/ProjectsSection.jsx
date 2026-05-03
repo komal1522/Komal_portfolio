@@ -23,14 +23,14 @@ export default function ProjectsSection({ projects }) {
             >
               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/85" />
               <div className="relative z-10 flex h-full flex-col justify-end">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-red-300">{project.subtitle}</p>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-glow/90">{project.subtitle}</p>
                 <h3 className="mt-2 text-2xl font-bold text-white">{project.title}</h3>
                 <p className="mt-3 text-sm text-zinc-300 opacity-90">{project.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.tech.map((tag) => (
                     <span
                       key={`${project.title}-${tag}`}
-                      className="rounded-full border border-red-300/20 bg-red-500/10 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-zinc-100"
+                      className="rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-[10px] uppercase tracking-[0.16em] text-mist"
                     >
                       {tag}
                     </span>
@@ -38,7 +38,7 @@ export default function ProjectsSection({ projects }) {
                 </div>
                 <button
                   type="button"
-                  className="mt-5 w-fit rounded-full border border-red-300/30 bg-red-500/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white transition group-hover:bg-red-500/30"
+                  className="mt-5 w-fit rounded-full border border-primary/35 bg-primary/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-mist transition group-hover:bg-primary/30"
                 >
                   View Project
                 </button>

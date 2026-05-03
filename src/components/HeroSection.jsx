@@ -19,7 +19,7 @@ export default function HeroSection({ personal, heroLines, profileImage }) {
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.32em] text-emberSoft/95">
             {personal.location}
           </p>
-          <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
+          <h1 className="text-4xl font-black leading-tight text-mist sm:text-6xl">
             {typedText}
             <span className="ml-1 inline-block h-10 w-[3px] animate-pulse bg-ember align-middle sm:h-14" />
           </h1>
@@ -30,7 +30,7 @@ export default function HeroSection({ personal, heroLines, profileImage }) {
             </a>
             <a
               href="/Komal_Singh_Resume.pdf"
-              className="rounded-full border border-red-400/35 bg-red-400/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-red-400/20 hover:shadow-glow"
+              className="rounded-full border border-primary/40 bg-primary/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-mist transition hover:bg-primary/20 hover:shadow-glow"
               download="Komal_Singh_Resume.pdf"
             >
               Download Resume
@@ -39,7 +39,7 @@ export default function HeroSection({ personal, heroLines, profileImage }) {
         </motion.div>
 
         <motion.div style={{ y: imageY }} className="relative mx-auto w-full max-w-sm">
-          <div className="absolute -inset-2 rounded-[2.2rem] bg-gradient-to-tr from-ember/40 to-rose-300/20 blur-2xl" />
+          <div className="absolute -inset-2 rounded-[2.2rem] bg-gradient-to-tr from-primary/45 via-accent/35 to-glow/30 blur-2xl" />
           <motion.div
             whileHover={{ scale: 1.02 }}
             className="glass-panel relative overflow-hidden rounded-[2rem] p-2 shadow-glow"

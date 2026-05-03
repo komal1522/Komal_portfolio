@@ -133,7 +133,7 @@ export default function ChatbotWidget({ portfolio }) {
         whileHover={{ scale: 1.08, opacity: 1 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen((value) => !value)}
-        className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-red-300/30 bg-black/80 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-glow backdrop-blur-xl sm:left-auto sm:right-5 sm:translate-x-0 md:right-6"
+        className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-primary/35 bg-night/85 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-mist shadow-glow backdrop-blur-xl sm:left-auto sm:right-5 sm:translate-x-0 md:right-6"
         aria-label="Open chatbot"
       >
         <FaRobot className="text-ember" />
@@ -153,7 +153,7 @@ export default function ChatbotWidget({ portfolio }) {
           >
             <header className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-red-300">Komal AI Assistant</p>
+                <p className="text-xs uppercase tracking-[0.18em] text-primary/90">Komal AI Assistant</p>
                 <p className="text-[11px] text-zinc-400">Formal + friendly profile guide</p>
               </div>
               <button
@@ -173,7 +173,7 @@ export default function ChatbotWidget({ portfolio }) {
                     key={prompt}
                     type="button"
                     onClick={() => submitQuestion(prompt)}
-                    className="rounded-full border border-red-300/20 bg-red-500/10 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-zinc-100 transition hover:bg-red-500/20"
+                    className="rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-mist transition hover:bg-accent/20"
                   >
                     {prompt}
                   </button>
@@ -188,7 +188,7 @@ export default function ChatbotWidget({ portfolio }) {
                   transition={{ duration: 0.2 }}
                   className={`max-w-[92%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
                     message.role === 'user'
-                      ? 'ml-auto border border-red-300/30 bg-red-500/20 text-white'
+                      ? 'ml-auto border border-primary/35 bg-primary/20 text-mist'
                       : 'mr-auto border border-white/10 bg-white/[0.05] text-zinc-200'
                   }`}
                 >
@@ -208,12 +208,12 @@ export default function ChatbotWidget({ portfolio }) {
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 placeholder="Ask about projects, skills, or availability..."
-                className="w-full rounded-full border border-white/10 bg-black/45 px-4 py-2 text-sm text-white outline-none focus:border-red-300/40"
+                className="w-full rounded-full border border-white/10 bg-night/50 px-4 py-2 text-sm text-mist outline-none focus:border-primary/50"
               />
               <button
                 type="submit"
                 disabled={!canSend}
-                className="rounded-full border border-red-300/30 bg-red-500/20 p-3 text-ember transition enabled:hover:bg-red-500/35 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-full border border-primary/35 bg-primary/20 p-3 text-primary transition enabled:hover:bg-primary/35 disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label="Send message"
               >
                 <FaPaperPlane />

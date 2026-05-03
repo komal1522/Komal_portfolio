@@ -6,6 +6,7 @@ export const personal = {
   email: 'komal.singh200422@gmail.com',
   linkedin: 'https://www.linkedin.com/in/komal-singh-498bb5257/',
   github: 'https://github.com/komal1522',
+  netlify: 'https://dapper-fairy-579cc7.netlify.app/',
 }
 
 export const heroLines = [

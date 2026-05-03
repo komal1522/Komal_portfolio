@@ -20,7 +20,7 @@ export default function CursorGlow() {
     <motion.div
       aria-hidden
       style={{ x: smoothX, y: smoothY }}
-      className="pointer-events-none fixed left-0 top-0 z-10 h-52 w-52 rounded-full bg-ember/20 blur-[70px]"
+      className="pointer-events-none fixed left-0 top-0 z-10 h-52 w-52 rounded-full bg-gradient-to-br from-primary/25 via-accent/15 to-glow/20 blur-[70px]"
     />
   )
 }

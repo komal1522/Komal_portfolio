@@ -16,7 +16,7 @@ export default function ExperienceSection({ experience }) {
           whileInView={{ height: '100%' }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="absolute left-3 top-0 w-[2px] bg-gradient-to-b from-ember via-red-400 to-transparent shadow-glow"
+          className="absolute left-3 top-0 w-[2px] bg-gradient-to-b from-primary via-accent to-transparent shadow-glow"
         />
 
         <motion.div
@@ -27,7 +27,7 @@ export default function ExperienceSection({ experience }) {
           className="glass-panel relative rounded-3xl p-8"
         >
           <div className="absolute -left-[2.15rem] top-10 h-4 w-4 rounded-full bg-ember shadow-glow" />
-          <p className="text-xs uppercase tracking-[0.22em] text-red-300">{experience.duration}</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-glow/90">{experience.duration}</p>
           <h3 className="mt-2 text-2xl font-bold text-white">{experience.company}</h3>
           <ul className="mt-6 grid gap-3 text-sm text-zinc-300 sm:text-base">
             {experience.highlights.map((point) => (

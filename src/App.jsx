@@ -15,6 +15,7 @@ import Navbar from './components/Navbar'
 import ProjectsSection from './components/ProjectsSection'
 import ScrollProgress from './components/ScrollProgress'
 import SkillsSection from './components/SkillsSection'
+import heroPortrait from './assets/komal-profile.png'
 import {
   aboutSummary,
   chatbotMeta,
@@ -37,7 +38,7 @@ function App() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-night text-white">
+    <div className="relative min-h-screen bg-night text-mist">
       <AnimatedBackground />
       <CursorGlow />
       <ScrollProgress />
@@ -50,7 +51,7 @@ function App() {
         animate={{ opacity: isLoading ? 0 : 1, y: isLoading ? 16 : 0 }}
         transition={{ duration: 0.75 }}
       >
-        <HeroSection personal={personal} heroLines={heroLines} profileImage="/komal-profile.png" />
+        <HeroSection personal={personal} heroLines={heroLines} profileImage={heroPortrait} />
         <AboutSection summary={aboutSummary} stats={stats} />
         <ExperienceSection experience={experience} />
         <ProjectsSection projects={projects} />

@@ -14,7 +14,7 @@ export default function EducationSection({ education }) {
       >
         <h3 className="text-2xl font-bold text-white">{education.college}</h3>
         <p className="mt-3 text-base text-zinc-200">{education.degree}</p>
-        <p className="mt-2 text-sm uppercase tracking-[0.16em] text-red-300">CGPA: {education.cgpa}</p>
+        <p className="mt-2 text-sm uppercase tracking-[0.16em] text-primary/90">CGPA: {education.cgpa}</p>
       </motion.article>
     </section>
   )

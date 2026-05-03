@@ -27,7 +27,7 @@ export default function SkillsSection({ skills }) {
                 <motion.span
                   key={`${category}-${skill}`}
                   whileHover={{ y: -3, scale: 1.03 }}
-                  className="rounded-full border border-red-200/20 bg-red-500/10 px-4 py-2 text-xs font-medium uppercase tracking-[0.15em] text-zinc-100"
+                  className="rounded-full border border-primary/25 bg-primary/10 px-4 py-2 text-xs font-medium uppercase tracking-[0.15em] text-mist"
                 >
                   {skill}
                 </motion.span>
